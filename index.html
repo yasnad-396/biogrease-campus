@@ -8,16 +8,16 @@
   --fg:#16311A; --muted:#566B52; --line:#CFE0BC;
   --brand:#1F4D1A; --brand-fg:#FFFFFF; --lime:#C9E64A; --lime-fg:#16311A;
   --ok:#2E7D32; --ok-bg:#DCF2D6; --warn:#9A6500; --warn-bg:#FFF0C2; --bad:#B3261E; --bad-bg:#FBDAD6;
-  --font-d:'Ubuntu',system-ui,sans-serif; --font-b:'Inter',system-ui,sans-serif;
+  --water:#BFE0E6; --font-d:'Ubuntu',system-ui,sans-serif; --font-b:'Inter',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0F1A10; --surface:#172618; --panel:#1E3020; --card:#2B4A2D; --fg:#E6F3DA; --muted:#9DB594; --line:#2A412B;
   --brand:#C9E64A; --brand-fg:#16311A; --lime:#C9E64A; --lime-fg:#16311A;
-  --ok:#8FD68F; --ok-bg:#1E3B20; --warn:#F0C45A; --warn-bg:#3A3015; --bad:#F4A39C; --bad-bg:#43211F; color-scheme:dark}}
+  --water:#25525C; --ok:#8FD68F; --ok-bg:#1E3B20; --warn:#F0C45A; --warn-bg:#3A3015; --bad:#F4A39C; --bad-bg:#43211F; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1A10; --surface:#172618; --panel:#1E3020; --card:#2B4A2D; --fg:#E6F3DA; --muted:#9DB594; --line:#2A412B;
   --brand:#C9E64A; --brand-fg:#16311A; --lime:#C9E64A; --lime-fg:#16311A;
-  --ok:#8FD68F; --ok-bg:#1E3B20; --warn:#F0C45A; --warn-bg:#3A3015; --bad:#F4A39C; --bad-bg:#43211F; color-scheme:dark}
+  --water:#25525C; --ok:#8FD68F; --ok-bg:#1E3B20; --warn:#F0C45A; --warn-bg:#3A3015; --bad:#F4A39C; --bad-bg:#43211F; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-b);margin:0}
 h1,h2,h3{font-family:var(--font-d);margin:0;text-wrap:balance}
@@ -51,7 +51,7 @@ label{display:grid;gap:4px;font-weight:500;font-size:13px}
 /* shell */
 .shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
 .side{background:var(--panel);padding:16px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;gap:8px;align-items:center;padding:4px 8px 14px;font-family:var(--font-d);font-weight:700;color:var(--brand);line-height:1.1}
+.brand{display:flex;justify-content:center;padding:4px 8px 14px;font-family:var(--font-d);font-weight:700;color:var(--brand);line-height:1.1}
 .brand small{display:block;letter-spacing:.25em;font-weight:500;font-size:11px}
 .nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:500}
 .nav a:hover{background:var(--surface)}
@@ -147,7 +147,10 @@ td.r,th.r{text-align:right}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>n.toLocaleString('id-ID');
-const LOGO=(w=34)=>`<svg width="${w}" height="${w*1.2}" viewBox="0 0 34 41" aria-hidden="true"><path d="M17 2C17 2 3 18 3 27a14 14 0 0 0 28 0C31 18 17 2 17 2Z" fill="#C9E64A" stroke="#7FA81F" stroke-width="2"/><path d="M11 27a6 6 0 0 0 6 6" stroke="#1F4D1A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+let _lg=0;
+const DROP='M72 4C72 4 6 82 6 128a66 66 0 0 0 132 0C138 82 72 4 72 4Z';
+const LOGO=(w=34)=>{const k='g'+(++_lg);return `<svg width="${w}" height="${w*187/144}" viewBox="0 0 144 187" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF26E"/><stop offset="1" stop-color="#C5D43A"/></linearGradient></defs><path d="${DROP}" fill="url(#${k})"/><ellipse cx="108" cy="78" rx="7" ry="20" transform="rotate(28 108 78)" fill="#fff" opacity=".45"/></svg>`};
+const LOGOFULL=(w=120)=>{const k='g'+(++_lg);return `<svg width="${w}" height="${w*187/144}" viewBox="0 0 144 187" role="img" aria-label="BioGrease Campus"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF26E"/><stop offset="1" stop-color="#C5D43A"/></linearGradient></defs><path d="${DROP}" fill="url(#${k})"/><path d="M6 128a66 66 0 0 0 132 0c0 6-2 12-6 18-14 22-40 30-60 30S22 168 12 146C8 140 6 134 6 128Z" fill="#B5C42E" opacity=".35"/><ellipse cx="108" cy="78" rx="7" ry="20" transform="rotate(28 108 78)" fill="#fff" opacity=".45"/><g fill="#3F6B12" font-family="Ubuntu,system-ui,sans-serif" font-weight="700" font-size="26"><text x="72" y="122" text-anchor="middle" textLength="110" lengthAdjust="spacingAndGlyphs">BioGrease</text><text x="72" y="154" text-anchor="middle" textLength="110" lengthAdjust="spacing">Campus</text></g></svg>`};
 const ICON={
  dash:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -167,30 +170,29 @@ const S={
  ambil:{}, vendor:['EcoOil Jakarta','Bank Minyak Hijau'],
  tiket:[
   {id:1,pelapor:'Rani Putri',kat:'Aplikasi',mesin:'BG-01',isi:'QR di aplikasi tidak bisa dipindai saat setor',waktu:'10 mnt lalu',status:'Baru'},
-  {id:2,pelapor:'Warung Mas Bejo',kat:'Mesin error',mesin:'BG-04',isi:'Mesin tidak merespons setelah minyak dituang',waktu:'1 jam lalu',status:'Diproses'},
+  {id:2,pelapor:'Warung Mas Bejo',kat:'Mesin error',mesin:'BG-02',isi:'Mesin tidak merespons setelah minyak dituang',waktu:'1 jam lalu',status:'Diproses'},
   {id:3,pelapor:'Dimas Pratama',kat:'Aplikasi',mesin:'BG-02',isi:'Poin belum masuk setelah setor 2 liter',waktu:'3 jam lalu',status:'Baru'},
-  {id:4,pelapor:'Bu Sari (Kantin Gedung A)',kat:'Mesin error',mesin:'BG-03',isi:'Sensor menunjukkan penuh padahal baru dikosongkan',waktu:'Kemarin',status:'Selesai'}],
+  {id:4,pelapor:'Bu Sari (Kantin Gedung B)',kat:'Mesin error',mesin:'BG-03',isi:'Sensor menunjukkan penuh padahal baru dikosongkan',waktu:'Kemarin',status:'Selesai'}],
  users:[
   {id:1,nama:'Rani Putri',peran:'Mahasiswa',email:'rani.putri@student.upj.ac.id',poin:1240,aktif:true},
-  {id:2,nama:'Bu Sari (Kantin Gedung A)',peran:'Vendor',email:'kantin.a@upj.ac.id',poin:5300,aktif:true},
+  {id:2,nama:'Bu Sari (Kantin Gedung B)',peran:'Vendor',email:'kantin.b@upj.ac.id',poin:5300,aktif:true},
   {id:3,nama:'Dimas Pratama',peran:'Mahasiswa',email:'dimas.p@student.upj.ac.id',poin:410,aktif:true},
   {id:4,nama:'Warung Mas Bejo',peran:'Vendor',email:'masbejo@gmail.com',poin:3890,aktif:true},
   {id:5,nama:'Nadia Safitri',peran:'Dosen',email:'nadia.s@upj.ac.id',poin:760,aktif:false},
   {id:6,nama:'Pak Hendra',peran:'Petugas',email:'hendra@upj.ac.id',poin:0,aktif:true},
-  {id:7,nama:'Kantin Fakultas Teknik',peran:'Vendor',email:'kantin.ft@upj.ac.id',poin:4120,aktif:true}],
+  {id:7,nama:'Warung Belakang Gedung B',peran:'Vendor',email:'warung.b@upj.ac.id',poin:4120,aktif:true}],
  tx:[
-  {id:'TRX-0128',tgl:'28 Nov 2026',sumber:'Bu Sari (Kantin Gedung A)',liter:42,status:'Menunggu'},
-  {id:'TRX-0127',tgl:'27 Nov 2026',sumber:'Kantin Fakultas Teknik',liter:65,status:'Terverifikasi'},
+  {id:'TRX-0128',tgl:'28 Nov 2026',sumber:'Bu Sari (Kantin Gedung B)',liter:42,status:'Menunggu'},
+  {id:'TRX-0127',tgl:'27 Nov 2026',sumber:'Warung Belakang Gedung B',liter:65,status:'Terverifikasi'},
   {id:'TRX-0126',tgl:'27 Nov 2026',sumber:'Warung Mas Bejo',liter:30,status:'Terverifikasi'},
   {id:'TRX-0125',tgl:'26 Nov 2026',sumber:'Rani Putri',liter:4,status:'Terverifikasi'},
   {id:'TRX-0124',tgl:'26 Nov 2026',sumber:'Dimas Pratama',liter:2,status:'Ditolak'},
-  {id:'TRX-0123',tgl:'25 Nov 2026',sumber:'Bu Sari (Kantin Gedung A)',liter:38,status:'Terverifikasi'},
-  {id:'TRX-0122',tgl:'24 Nov 2026',sumber:'Kantin Fakultas Teknik',liter:58,status:'Menunggu'}],
+  {id:'TRX-0123',tgl:'25 Nov 2026',sumber:'Bu Sari (Kantin Gedung B)',liter:38,status:'Terverifikasi'},
+  {id:'TRX-0122',tgl:'24 Nov 2026',sumber:'Warung Belakang Gedung B',liter:58,status:'Menunggu'}],
  mesin:[
-  {id:'BG-01',lokasi:'Kantin Gedung A',isi:78,suhu:29,ping:'1 mnt lalu',status:'Online'},
-  {id:'BG-02',lokasi:'Fakultas Teknik',isi:46,suhu:28,ping:'2 mnt lalu',status:'Online'},
-  {id:'BG-03',lokasi:'Gedung Rektorat',isi:92,suhu:31,ping:'4 mnt lalu',status:'Penuh'},
-  {id:'BG-04',lokasi:'Asrama Putri',isi:12,suhu:0,ping:'3 jam lalu',status:'Offline'}],
+  {id:'BG-01',lokasi:'Gedung A',isi:78,suhu:29,ping:'1 mnt lalu',status:'Online'},
+  {id:'BG-02',lokasi:'Kantin Gedung B',isi:46,suhu:28,ping:'2 mnt lalu',status:'Online'},
+  {id:'BG-03',lokasi:'Lahan belakang Gedung B',isi:92,suhu:31,ping:'4 mnt lalu',status:'Penuh'}],
  reward:[
   {id:1,nama:'Voucher Kantin Rp10.000',poin:500,stok:40},
   {id:2,nama:'Tumbler BioGrease',poin:1500,stok:12},
@@ -230,7 +232,7 @@ function render(){
   $('#app').innerHTML=`
   <div class="shell">
    <aside class="side" id="side">
-    <div class="brand">${LOGO(28)}<div>BioGrease<small>CAMPUS</small></div></div>
+    <div class="brand" role="img" aria-label="BioGrease Campus">${LOGOFULL(104)}</div>
     <nav class="nav" aria-label="Menu utama">${nav.map(n=>`<a href="#${n[0]}" ${n[0]===r?'aria-current="page"':''}>${ic(n[2])}${n[1]}</a>`).join('')}</nav>
     <div class="foot nav"><a href="#" id="theme">${ic('gear')}Ganti tema</a><a href="#" id="logout">${ic('out')}Keluar</a></div>
    </aside>
@@ -259,7 +261,7 @@ function viewLogin(){
   $('#app').innerHTML=`<main class="login wrap">
    <svg class="drop" viewBox="0 0 34 41" aria-hidden="true"><path d="M17 2C17 2 3 18 3 27a14 14 0 0 0 28 0C31 18 17 2 17 2Z" fill="#C9E64A"/></svg>
    <form class="login-card" id="lf" novalidate>
-    <div class="login-head">${LOGO(40)}<h1>Selamat Datang di BioGrease Campus</h1><p>Silakan masuk ke akun anda:</p></div>
+    <div class="login-head">${LOGOFULL(120)}<h1>Selamat Datang di BioGrease Campus</h1><p>Silakan masuk ke akun anda:</p></div>
     <div class="seg" role="group" aria-label="Masuk sebagai"><button type="button" aria-pressed="${loginRole==='Admin'}" data-r="Admin">Admin</button><button type="button" aria-pressed="${loginRole==='Petugas'}" data-r="Petugas">Petugas</button></div>
     <label for="em">Email<input id="em" type="email" autocomplete="username" value="${loginRole==='Admin'?'admin@upj.ac.id':'hendra@upj.ac.id'}"></label>
     <label for="pw">Password<input id="pw" type="password" autocomplete="current-password" value="biogrease"></label>
@@ -301,22 +303,31 @@ function modalHTML(){const m=ui.modal; if(m.type==='doc'){const d=S.docs.find(x=
 const tableOrEmpty=(rows,head,empty)=>rows.length?`<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<p style="color:var(--muted);margin:8px 0">${empty}</p>`;
 
 function mapBox(){
-  const pos={'BG-01':[118,92],'BG-02':[292,72],'BG-03':[214,172],'BG-04':[78,206]};
+  const pos={'BG-01':[80,156],'BG-02':[156,150],'BG-03':[156,212]};
   const col=m=>m.status==='Online'?'var(--ok)':m.status==='Penuh'?'#E0A800':'var(--bad)';
   const sel=S.mesin.find(m=>m.id===ui.mapSel)||S.mesin[0];
   const pins=S.mesin.map(m=>{const [x,y]=pos[m.id],on=m.id===sel.id;
     return `<g class="pin" data-mp="${m.id}" tabindex="0" role="button" aria-label="${m.id} ${m.lokasi}, ${m.status}"><circle class="hit" cx="${x}" cy="${y}" r="${on?17:13}" fill="${col(m)}" fill-opacity=".25" stroke="${col(m)}" stroke-width="1"/><circle cx="${x}" cy="${y}" r="6" fill="${col(m)}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y-20}" text-anchor="middle" style="font-weight:600">${m.id}</text></g>`}).join('');
+  const house=[[20,222],[44,232],[300,214],[328,226],[356,212],[310,240],[346,244],[238,236],[266,226]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="12" rx="2"/>`).join('');
   return `<div class="box"><h3>Lokasi unit BioGrease</h3>
-  <svg class="map" viewBox="0 0 400 260" role="group" aria-label="Denah kampus UPJ dengan lokasi mesin">
-   <rect width="400" height="260" fill="var(--panel)"/>
-   <ellipse cx="345" cy="215" rx="42" ry="26" fill="var(--card)" opacity=".7"/><ellipse cx="40" cy="40" rx="34" ry="22" fill="var(--card)" opacity=".7"/>
-   <g stroke="var(--surface)" stroke-width="12" fill="none" stroke-linecap="round"><path d="M0 130H400"/><path d="M200 0V260"/><path d="M200 130Q300 130 330 40" stroke-width="8"/><path d="M200 130Q110 140 60 250" stroke-width="8"/></g>
-   <g fill="var(--card)" stroke="var(--line)"><rect x="92" y="54" width="54" height="36" rx="4"/><rect x="262" y="36" width="60" height="34" rx="4"/><rect x="228" y="150" width="62" height="38" rx="4"/><rect x="50" y="170" width="58" height="30" rx="4"/><rect x="300" y="150" width="44" height="28" rx="4"/><rect x="130" y="150" width="46" height="30" rx="4"/></g>
-   <text x="119" y="110" text-anchor="middle" style="fill:var(--muted)">Kantin Gedung A</text><text x="292" y="90" text-anchor="middle" style="fill:var(--muted)">Fakultas Teknik</text><text x="214" y="202" text-anchor="middle" style="fill:var(--muted)">Rektorat</text><text x="78" y="222" text-anchor="middle" style="fill:var(--muted)">Asrama Putri</text>
+  <svg class="map" viewBox="0 0 400 270" role="group" aria-label="Denah kampus UPJ dengan tiga lokasi mesin BioGrease">
+   <rect width="400" height="270" fill="var(--panel)"/>
+   <path d="M0 58Q150 26 400 34L400 76Q150 66 0 96Z" fill="var(--water)"/>
+   <path d="M0 50Q150 18 400 26" stroke="var(--surface)" stroke-width="10" fill="none"/>
+   <g fill="var(--card)" opacity=".55">${house}</g>
+   <g fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3" opacity=".8">
+    <rect x="284" y="118" width="40" height="28" rx="3"/><rect x="332" y="128" width="40" height="28" rx="3"/><rect x="290" y="162" width="44" height="26" rx="3"/><ellipse cx="236" cy="190" rx="34" ry="20"/></g>
+   <text x="236" y="224" text-anchor="middle" style="fill:var(--muted)">Belum dibangun</text>
+   <rect x="196" y="116" width="80" height="44" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-dasharray="4 3"/>
+   <text x="236" y="136" text-anchor="middle" style="fill:var(--muted);font-weight:600">Lahan parkir</text><text x="236" y="148" text-anchor="middle" style="fill:var(--muted);font-size:8px">rencana Gedung C</text>
+   <g fill="var(--card)" stroke="var(--fg)" stroke-width="1.2"><rect x="46" y="130" width="68" height="62" rx="3"/><rect x="126" y="124" width="60" height="58" rx="3"/></g>
+   <text x="52" y="143" style="font-weight:700;font-size:11px">A</text><text x="132" y="137" style="font-weight:700;font-size:11px">B</text>
+   <text x="80" y="187" text-anchor="middle" style="fill:var(--muted)">Gedung A</text><text x="156" y="177" text-anchor="middle" style="fill:var(--muted)">Gedung B</text>
+   <text x="156" y="240" text-anchor="middle" style="fill:var(--muted)">Lahan belakang B</text>
    ${pins}</svg>
   <div class="mapinfo"><div><b>${sel.id}</b> · ${sel.lokasi}<br><span style="color:var(--muted)">Isi tangki ${sel.isi}% · sinyal ${sel.ping}</span></div>${statusPill(sel.status)}</div>
   <div class="legend"><span><i style="background:var(--ok)"></i>Online</span><span><i style="background:#E0A800"></i>Hampir penuh</span><span><i style="background:var(--bad)"></i>Offline</span></div>
-  <p style="color:var(--muted);font-size:12px;margin:8px 0 0">Denah ilustrasi, belum sesuai skala kampus.</p></div>`;
+  <p style="color:var(--muted);font-size:12px;margin:8px 0 0">Denah ilustrasi mengacu pada rencana induk kampus UPJ. Gedung C masih lahan parkir. Gedung D, E, F, dan lapangan belum dibangun.</p></div>`;
 }
 
 /* ---------- halaman ---------- */
