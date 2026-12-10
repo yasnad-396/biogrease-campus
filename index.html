@@ -173,72 +173,82 @@ const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* ---------- data contoh ---------- */
 const S={
  user:null,
- biayaLiter:2500,
- sabun:{stok:64,min:30,target:120,perSabun:12000},
- kas:(()=>{let n=0;const k=(tgl,b,jenis,kategori,ket,jumlah,x={})=>({id:++n,tgl,b,jenis,kategori,ket,jumlah,...x});const V='Penjualan ke vendor',O='Operasional mesin',P='Produksi sabun';return [
-  k('05 Jun 2026','Jun','Masuk','Sponsor kampus','Dana awal program',2000000),
-  k('25 Jun 2026','Jun','Masuk',V,'Pengambilan minyak',1020000,{vendor:'EcoOil Jakarta',liter:170}),
-  k('28 Jun 2026','Jun','Keluar',O,'Listrik dan internet mesin',350000),
-  k('20 Jul 2026','Jul','Keluar',P,'Batch 50 sabun',600000,{sabun:50}),
-  k('26 Jul 2026','Jul','Masuk',V,'Pengambilan minyak',1290000,{vendor:'Bank Minyak Hijau',liter:215}),
-  k('28 Jul 2026','Jul','Keluar',O,'Listrik dan internet mesin',350000),
-  k('24 Agu 2026','Agu','Masuk',V,'Pengambilan minyak',1560000,{vendor:'EcoOil Jakarta',liter:260}),
-  k('28 Agu 2026','Agu','Keluar',O,'Listrik dan internet mesin',350000),
-  k('29 Agu 2026','Agu','Keluar','Transport','Bensin pengambilan minyak',150000),
-  k('15 Sep 2026','Sep','Keluar',P,'Batch 50 sabun',600000,{sabun:50}),
-  k('26 Sep 2026','Sep','Masuk',V,'Pengambilan minyak',2040000,{vendor:'Bank Minyak Hijau',liter:340}),
-  k('28 Sep 2026','Sep','Keluar',O,'Listrik dan internet mesin',350000),
-  k('25 Okt 2026','Okt','Masuk',V,'Pengambilan minyak',2700000,{vendor:'EcoOil Jakarta',liter:450}),
-  k('28 Okt 2026','Okt','Keluar',O,'Listrik dan internet mesin',350000),
-  k('29 Okt 2026','Okt','Keluar','Transport','Bensin pengambilan minyak',150000),
-  k('10 Nov 2026','Nov','Keluar',P,'Batch 50 sabun',600000,{sabun:50}),
-  k('26 Nov 2026','Nov','Masuk',V,'Pengambilan minyak',3360000,{vendor:'Bank Minyak Hijau',liter:560}),
-  k('28 Nov 2026','Nov','Keluar',O,'Listrik dan internet mesin',350000)]})(),
- ambil:{}, vendor:['EcoOil Jakarta','Bank Minyak Hijau'],
+ capex:5000000, hargaJual:6500, poinMhs:10, poinKantin:5,
+ skenario:[{n:'Konservatif',masuk:69062,opex:30000},{n:'Moderat',masuk:146574,opex:30000},{n:'Optimis',masuk:225496,opex:30000}],
+ sabun:{stok:70,min:16,target:86,diterima:86,reward:16},
+ kas:(()=>{let n=0;const k=(tgl,b,jenis,kategori,ket,jumlah,x={})=>({id:++n,tgl,b,jenis,kategori,ket,jumlah,...x});return [
+  k('28 Nov 2026','Nov','Keluar','Operasional mesin','Pemeliharaan dan pembersihan mesin',30000),
+  k('30 Nov 2026','Nov','Masuk','Penjualan ke vendor','Bagian tunai 30% dari penjualan 75,2 L',146574,{vendor:'Vendor Mitra',liter:75.2,nilai:488579,sabun:86})]})(),
+ ambil:{}, vendor:['Vendor Mitra'],
  tiket:[
   {id:1,pelapor:'Rani Putri',kat:'Aplikasi',mesin:'BG-01',isi:'QR di aplikasi tidak bisa dipindai saat setor',waktu:'10 mnt lalu',status:'Baru'},
-  {id:2,pelapor:'Warung Mas Bejo',kat:'Mesin error',mesin:'BG-02',isi:'Mesin tidak merespons setelah minyak dituang',waktu:'1 jam lalu',status:'Diproses'},
+  {id:2,pelapor:'Yellow Plate',kat:'Mesin error',mesin:'BG-02',isi:'Mesin tidak merespons setelah minyak dituang',waktu:'1 jam lalu',status:'Diproses'},
   {id:3,pelapor:'Dimas Pratama',kat:'Aplikasi',mesin:'BG-02',isi:'Poin belum masuk setelah setor 2 liter',waktu:'3 jam lalu',status:'Baru'},
-  {id:4,pelapor:'Bu Sari (Kantin Gedung B)',kat:'Mesin error',mesin:'BG-03',isi:'Sensor menunjukkan penuh padahal baru dikosongkan',waktu:'Kemarin',status:'Selesai'}],
+  {id:4,pelapor:'Bakso Susilo',kat:'Mesin error',mesin:'BG-03',isi:'Sensor menunjukkan penuh padahal baru dikosongkan',waktu:'Kemarin',status:'Selesai'}],
  users:[
-  {id:1,nama:'Rani Putri',peran:'Mahasiswa',email:'rani.putri@student.upj.ac.id',poin:1240,aktif:true},
-  {id:2,nama:'Bu Sari (Kantin Gedung B)',peran:'Vendor',email:'kantin.b@upj.ac.id',poin:5300,aktif:true},
-  {id:3,nama:'Dimas Pratama',peran:'Mahasiswa',email:'dimas.p@student.upj.ac.id',poin:410,aktif:true},
-  {id:4,nama:'Warung Mas Bejo',peran:'Vendor',email:'masbejo@gmail.com',poin:3890,aktif:true},
-  {id:5,nama:'Nadia Safitri',peran:'Dosen',email:'nadia.s@upj.ac.id',poin:760,aktif:false},
-  {id:6,nama:'Pak Hendra',peran:'Petugas',email:'hendra@upj.ac.id',poin:0,aktif:true},
-  {id:7,nama:'Warung Belakang Gedung B',peran:'Vendor',email:'warung.b@upj.ac.id',poin:4120,aktif:true}],
+  {id:1,nama:'DMA Kitchen',peran:'Kantin',email:'dmakitchen@upj.ac.id',poin:14,aktif:true},
+  {id:2,nama:'My Honey',peran:'Kantin',email:'myhoney@upj.ac.id',poin:14,aktif:true},
+  {id:3,nama:'Yellow Plate',peran:'Kantin',email:'yellowplate@upj.ac.id',poin:24,aktif:true},
+  {id:4,nama:'Dapur Tante',peran:'Kantin',email:'dapurtante@upj.ac.id',poin:0,aktif:true},
+  {id:5,nama:'Bakso Susilo',peran:'Kantin',email:'baksosusilo@upj.ac.id',poin:24,aktif:true},
+  {id:6,nama:'Vendor Mitra',peran:'Vendor',email:'vendor@mitra-jelantah.id',poin:0,aktif:true},
+  {id:7,nama:'Pak Hendra',peran:'Petugas',email:'hendra@upj.ac.id',poin:0,aktif:true},
+  {id:8,nama:'Rani Putri',peran:'Mahasiswa',email:'rani.putri@student.upj.ac.id',poin:25,aktif:true},
+  {id:9,nama:'Dimas Pratama',peran:'Mahasiswa',email:'dimas.pratama@student.upj.ac.id',poin:8,aktif:true},
+  {id:10,nama:'Mail bin Ismail',peran:'Mahasiswa',email:'mail.ismail@student.upj.ac.id',poin:100,aktif:true},
+  {id:11,nama:'Aulia Rahma',peran:'Mahasiswa',email:'aulia.rahma@student.upj.ac.id',poin:5,aktif:true},
+  {id:12,nama:'Bagas Saputra',peran:'Mahasiswa',email:'bagas.saputra@student.upj.ac.id',poin:0,aktif:true},
+  {id:13,nama:'Citra Lestari',peran:'Mahasiswa',email:'citra.lestari@student.upj.ac.id',poin:7,aktif:true},
+  {id:14,nama:'Dewi Anggraini',peran:'Mahasiswa',email:'dewi.anggraini@student.upj.ac.id',poin:0,aktif:false},
+  {id:15,nama:'Farhan Maulana',peran:'Mahasiswa',email:'farhan.maulana@student.upj.ac.id',poin:12,aktif:true},
+  {id:16,nama:'Gita Permata',peran:'Mahasiswa',email:'gita.permata@student.upj.ac.id',poin:6,aktif:true},
+  {id:17,nama:'Hana Safira',peran:'Mahasiswa',email:'hana.safira@student.upj.ac.id',poin:0,aktif:true},
+  {id:18,nama:'Jihan Nabila',peran:'Mahasiswa',email:'jihan.nabila@student.upj.ac.id',poin:8,aktif:true},
+  {id:19,nama:'Kevin Pratama',peran:'Mahasiswa',email:'kevin.pratama@student.upj.ac.id',poin:0,aktif:true},
+  {id:20,nama:'Laila Zahra',peran:'Mahasiswa',email:'laila.zahra@student.upj.ac.id',poin:5,aktif:true},
+  {id:21,nama:'Maulana Yusuf',peran:'Mahasiswa',email:'maulana.yusuf@student.upj.ac.id',poin:0,aktif:true},
+  {id:22,nama:'Nanda Putri',peran:'Mahasiswa',email:'nanda.putri@student.upj.ac.id',poin:8,aktif:true},
+  {id:23,nama:'Oki Firmansyah',peran:'Mahasiswa',email:'oki.firmansyah@student.upj.ac.id',poin:0,aktif:true},
+  {id:24,nama:'Putri Ayu',peran:'Mahasiswa',email:'putri.ayu@student.upj.ac.id',poin:6,aktif:true},
+  {id:25,nama:'Reza Aditya',peran:'Mahasiswa',email:'reza.aditya@student.upj.ac.id',poin:0,aktif:true},
+  {id:26,nama:'Nadia Safitri',peran:'Dosen',email:'nadia.s@upj.ac.id',poin:0,aktif:true},
+  {id:27,nama:'Indra Wijaya',peran:'Dosen',email:'indra.w@upj.ac.id',poin:0,aktif:true}],
  tx:[
-  {id:'TRX-0128',tgl:'28 Nov 2026',sumber:'Bu Sari (Kantin Gedung B)',liter:42,status:'Menunggu'},
-  {id:'TRX-0127',tgl:'27 Nov 2026',sumber:'Warung Belakang Gedung B',liter:65,status:'Terverifikasi'},
-  {id:'TRX-0126',tgl:'27 Nov 2026',sumber:'Warung Mas Bejo',liter:30,status:'Terverifikasi'},
-  {id:'TRX-0125',tgl:'26 Nov 2026',sumber:'Rani Putri',liter:4,status:'Terverifikasi'},
-  {id:'TRX-0124',tgl:'26 Nov 2026',sumber:'Dimas Pratama',liter:2,status:'Ditolak'},
-  {id:'TRX-0123',tgl:'25 Nov 2026',sumber:'Bu Sari (Kantin Gedung B)',liter:38,status:'Terverifikasi'},
-  {id:'TRX-0122',tgl:'24 Nov 2026',sumber:'Warung Belakang Gedung B',liter:58,status:'Menunggu'}],
+  {id:'TRX-0116',tgl:'30 Nov 2026',sumber:'Yellow Plate',liter:1.1,status:'Menunggu'},
+  {id:'TRX-0115',tgl:'30 Nov 2026',sumber:'Rani Putri',liter:0.8,status:'Menunggu'},
+  {id:'TRX-0114',tgl:'29 Nov 2026',sumber:'Bakso Susilo',liter:1.1,status:'Menunggu'},
+  {id:'TRX-0113',tgl:'29 Nov 2026',sumber:'Mail bin Ismail',liter:1.5,status:'Menunggu'},
+  {id:'TRX-0112',tgl:'28 Nov 2026',sumber:'Dimas Pratama',liter:0.6,status:'Menunggu'},
+  {id:'TRX-0111',tgl:'28 Nov 2026',sumber:'DMA Kitchen',liter:0.7,status:'Terverifikasi'},
+  {id:'TRX-0110',tgl:'27 Nov 2026',sumber:'Aulia Rahma',liter:0.5,status:'Terverifikasi'},
+  {id:'TRX-0109',tgl:'26 Nov 2026',sumber:'My Honey',liter:0.7,status:'Terverifikasi'},
+  {id:'TRX-0108',tgl:'25 Nov 2026',sumber:'Yellow Plate',liter:1.1,status:'Terverifikasi'},
+  {id:'TRX-0107',tgl:'24 Nov 2026',sumber:'Bagas Saputra',liter:0.9,status:'Ditolak'},
+  {id:'TRX-0106',tgl:'22 Nov 2026',sumber:'Bakso Susilo',liter:1.1,status:'Terverifikasi'},
+  {id:'TRX-0105',tgl:'21 Nov 2026',sumber:'Citra Lestari',liter:0.7,status:'Terverifikasi'},
+  {id:'TRX-0104',tgl:'20 Nov 2026',sumber:'DMA Kitchen',liter:0.7,status:'Terverifikasi'},
+  {id:'TRX-0103',tgl:'18 Nov 2026',sumber:'Farhan Maulana',liter:1.2,status:'Terverifikasi'},
+  {id:'TRX-0102',tgl:'15 Nov 2026',sumber:'Yellow Plate',liter:1.1,status:'Terverifikasi'},
+  {id:'TRX-0101',tgl:'12 Nov 2026',sumber:'Nanda Putri',liter:0.8,status:'Terverifikasi'}],
  mesin:[
   {id:'BG-01',lokasi:'Gedung A',isi:78,suhu:29,ping:'1 mnt lalu',status:'Online'},
   {id:'BG-02',lokasi:'Kantin Gedung B',isi:46,suhu:28,ping:'2 mnt lalu',status:'Online'},
   {id:'BG-03',lokasi:'Lahan belakang Gedung B',isi:92,suhu:31,ping:'4 mnt lalu',status:'Penuh'}],
  reward:[
-  {id:1,nama:'Voucher Kantin Rp10.000',poin:500,stok:40},
-  {id:2,nama:'Tumbler BioGrease',poin:1500,stok:12},
-  {id:3,nama:'Tote Bag Daur Ulang',poin:800,stok:25},
-  {id:4,nama:'Sertifikat Peduli Lingkungan',poin:300,stok:99},
-  {id:5,nama:'Sabun BioGrease (batang)',poin:200,stok:0}],
+  {id:1,nama:'Poin JSDP (setara 10 liter jelantah)',poin:100,stok:null},
+  {id:2,nama:'Sabun cuci piring',poin:100,stok:0}],
  tukar:[
-  {id:1,siapa:'Rani Putri',hadiah:'Voucher Kantin Rp10.000',poin:500,status:'Menunggu'},
-  {id:2,siapa:'Warung Mas Bejo',hadiah:'Tumbler BioGrease',poin:1500,status:'Menunggu'},
-  {id:3,siapa:'Dimas Pratama',hadiah:'Tote Bag Daur Ulang',poin:800,status:'Disetujui'},
-  {id:4,siapa:'Nadia Safitri',hadiah:'Sabun BioGrease (batang)',poin:200,status:'Menunggu'}],
- poinPerLiter:50,
+  {id:1,siapa:'Mail bin Ismail',hadiah:'Poin JSDP (setara 10 liter jelantah)',poin:100,status:'Menunggu'},
+  {id:2,siapa:'Rani Putri',hadiah:'Poin JSDP (setara 10 liter jelantah)',poin:100,status:'Disetujui'}],
  docs:[],
- bulan:['Jun','Jul','Agu','Sep','Okt','Nov'],
- liter:[210,265,320,410,540,690],
- sumber:[{n:'Kantin & vendor',v:62,c:'#2E7D32'},{n:'Mahasiswa',v:23,c:'#C9E64A'},{n:'Dosen & staf',v:15,c:'#E0A800'}]
+ minggu:['Minggu 1','Minggu 2','Minggu 3','Minggu 4'],
+ literMg:[14.6,17.8,19.4,23.4],
+ sumber:[{n:'Mahasiswa',v:80,c:'#C9E64A'},{n:'Kantin & warga',v:20,c:'#2E7D32'}]
 };
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const totalLiter=()=>S.tx.filter(t=>t.status==='Terverifikasi').reduce((a,t)=>a+t.liter,0)+2450;
+S.volAwal=+(75.2-sum(S.tx.filter(t=>t.status!=='Ditolak').map(t=>t.liter))).toFixed(1);
+const totalLiter=()=>+(S.volAwal+sum(S.tx.filter(t=>t.status!=='Ditolak').map(t=>t.liter))).toFixed(1);
+const poinTx=t=>t.liter*((S.users.find(u=>u.nama===t.sumber)||{}).peran==='Kantin'?S.poinKantin:S.poinMhs);
 const statusPill=s=>`<span class="pill ${{Terverifikasi:'ok',Disetujui:'ok',Online:'ok',Menunggu:'warn',Penuh:'warn',Ditolak:'bad',Offline:'bad'}[s]||'warn'}">${s}</span>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
 
@@ -246,7 +256,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 const NAV_ADMIN=[['dashboard','Dashboard','dash'],['pengguna','Manajemen Pengguna','user'],['transaksi','Manajemen Transaksi','tx'],['mesin','Monitoring Mesin IoT','iot'],['poin','Poin & Reward','gift'],['cashflow','Track Cashflow','cash'],['dokumen','Dokumen','doc'],['laporan','Laporan & Analitik','chart']];
 const NAV_PETUGAS=[['petugas','Dashboard Petugas','task'],['transaksi','Manajemen Transaksi','tx'],['mesin','Mesin IoT','iot'],['poin','Poin & Reward','gift']];
 const TITLES={dashboard:'Dashboard Admin',pengguna:'Manajemen Pengguna',transaksi:'Manajemen Transaksi',mesin:'Monitoring Mesin IoT',poin:'Manajemen Poin & Reward',cashflow:'Track Cashflow',dokumen:'Dokumen',laporan:'Laporan & Analitik',petugas:'Dashboard Petugas'};
-let ui={q:'',filter:'Semua',periode:'6',modal:null};
+let ui={q:'',filter:'Semua',periode:'4',modal:null};
 const routeName=()=>location.hash.slice(1)||'login';
 
 function go(r){ if(location.hash==='#'+r) render(); else location.hash=r }
@@ -310,18 +320,19 @@ function viewLogin(){
 
 /* ---------- komponen ---------- */
 function barChart(labels,vals,h=190){
-  const W=460,pad={l:34,r:8,t:12,b:24},iw=W-pad.l-pad.r,ih=h-pad.t-pad.b,max=Math.ceil(Math.max(...vals)/100)*100,bw=iw/vals.length;
-  let g='';for(let i=0;i<=4;i++){const y=pad.t+ih-ih*i/4;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y+4}" text-anchor="end">${max*i/4}</text>`}
+  const W=460,pad={l:34,r:8,t:12,b:24},iw=W-pad.l-pad.r,ih=h-pad.t-pad.b,mv=Math.max(...vals),step=mv<=30?5:mv<=150?25:100,max=Math.ceil(mv/step)*step,n=max/step,bw=iw/vals.length;
+  let g='';for(let i=0;i<=n;i++){const y=pad.t+ih-ih*i/n;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y+4}" text-anchor="end">${i*step}</text>`}
   const bars=vals.map((v,i)=>{const bh=ih*v/max,x=pad.l+i*bw+bw*.2,y=pad.t+ih-bh,last=i===vals.length-1;
-    return `<rect x="${x}" y="${y}" width="${bw*.6}" height="${bh}" rx="4" fill="${last?'var(--ok)':'var(--card)'}"><title>${labels[i]}: ${v} L</title></rect><text x="${x+bw*.3}" y="${h-8}" text-anchor="middle">${labels[i]}</text>${last?`<text x="${x+bw*.3}" y="${y-4}" text-anchor="middle" style="fill:var(--fg);font-weight:600">${v}</text>`:''}`}).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Grafik minyak jelantah terkumpul per bulan">${g}${bars}</svg>`;
+    return `<rect x="${x}" y="${y}" width="${bw*.6}" height="${bh}" rx="4" fill="${last?'var(--ok)':'var(--card)'}"><title>${labels[i]}: ${fmt(v)} L</title></rect><text x="${x+bw*.3}" y="${h-8}" text-anchor="middle">${labels[i]}</text>${last?`<text x="${x+bw*.3}" y="${y-4}" text-anchor="middle" style="fill:var(--fg);font-weight:600">${fmt(v)}</text>`:''}`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Grafik minyak jelantah terkumpul, dalam liter">${g}${bars}</svg>`;
 }
 function cashChart(labels,a,b,h=220){
-  const W=520,pad={l:34,r:8,t:12,b:26},iw=W-pad.l-pad.r,ih=h-pad.t-pad.b,max=Math.max(1e6,Math.ceil(Math.max(...a,...b)/1e6)*1e6),gw=iw/labels.length,bw=gw*.3;
-  let g='';for(let i=0;i<=4;i++){const y=pad.t+ih-ih*i/4;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y+4}" text-anchor="end">${Number((max*i/4/1e6).toFixed(2))}</text>`}
+  const W=520,pad={l:46,r:8,t:12,b:26},iw=W-pad.l-pad.r,ih=h-pad.t-pad.b,mv=Math.max(...a,...b),p=Math.pow(10,Math.floor(Math.log10(mv))),step=p/2,max=Math.ceil(mv/step)*step,n=max/step,gw=iw/labels.length,bw=gw*.28;
+  const lab=v=>v===0?'0':v>=1e6?Number((v/1e6).toFixed(2))+' jt':Number((v/1e3).toFixed(0))+' rb';
+  let g='';for(let i=0;i<=n;i++){const y=pad.t+ih-ih*i/n;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y+4}" text-anchor="end">${lab(step*i)}</text>`}
   const bars=labels.map((l,i)=>{const x=pad.l+i*gw+gw/2,ha=ih*a[i]/max,hb=ih*b[i]/max;
-    return `<rect x="${x-bw-1}" y="${pad.t+ih-ha}" width="${bw}" height="${ha}" rx="3" fill="var(--ok)"><title>${l} masuk: ${rp(a[i])}</title></rect><rect x="${x+1}" y="${pad.t+ih-hb}" width="${bw}" height="${hb}" rx="3" fill="#E0A800"><title>${l} keluar: ${rp(b[i])}</title></rect><text x="${x}" y="${h-8}" text-anchor="middle">${l}</text>`}).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Grafik pemasukan dan pengeluaran per bulan, dalam jutaan rupiah">${g}${bars}</svg>`;
+    return `<rect x="${x-bw-1}" y="${pad.t+ih-ha}" width="${bw}" height="${ha}" rx="3" fill="var(--ok)"><title>${l}, kas masuk tunai: ${rp(a[i])}</title></rect><rect x="${x+1}" y="${pad.t+ih-hb}" width="${bw}" height="${hb}" rx="3" fill="#E0A800"><title>${l}, biaya operasional: ${rp(b[i])}</title></rect><text x="${x}" y="${h-8}" text-anchor="middle">${l}</text>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Grafik kas masuk tunai dan biaya operasional per bulan pada tiga skenario">${g}${bars}</svg>`;
 }
 function donut(data){
   const tot=sum(data.map(d=>d.v)),r=52,c=2*Math.PI*r;let off=0;
@@ -370,40 +381,38 @@ function mapBox(){
 const VIEWS={
  cashflow(){
   const K=S.kas,sm=a=>sum(a.map(k=>k.jumlah));
-  const masuk=sm(K.filter(k=>k.jenis==='Masuk')),keluar=sm(K.filter(k=>k.jenis==='Keluar')),saldo=masuk-keluar;
-  const vg={};K.filter(k=>k.vendor).forEach(k=>{const g=vg[k.vendor]||(vg[k.vendor]={liter:0,rp:0});g.liter+=k.liter;g.rp+=k.jumlah});
-  const vr=Object.entries(vg).map(([n,g])=>({n,...g,laba:g.rp-g.liter*S.biayaLiter})),laba=sum(vr.map(r=>r.laba));
-  const prod=K.filter(k=>k.kategori==='Produksi sabun'),prodRp=sm(prod),prodQty=sum(prod.map(k=>k.sabun||0));
-  const mo=[...S.bulan,'Des'],mi=mo.map(b=>sm(K.filter(k=>k.b===b&&k.jenis==='Masuk'))),mu=mo.map(b=>sm(K.filter(k=>k.b===b&&k.jenis==='Keluar')));
+  const masuk=sm(K.filter(k=>k.jenis==='Masuk')),keluar=sm(K.filter(k=>k.jenis==='Keluar')),bersih=masuk-keluar;
+  const V=K.filter(k=>k.liter),vL=+sum(V.map(k=>k.liter)).toFixed(1),vNilai=sum(V.map(k=>k.nilai)),vSabun=sum(V.map(k=>k.sabun||0)),vTunai=sm(V);
   const rows=K.filter(k=>ui.filter==='Semua'||(ui.filter==='Pemasukan'?k.jenis==='Masuk':k.jenis==='Keluar')).slice().reverse().slice(0,12);
-  const sb=S.sabun,low=sb.stok<=sb.min;
-  return `<div class="stats"><div class="stat sm"><span>Total pendapatan (saldo)</span><b>${rp(saldo)}</b></div><div class="stat sm"><span>Total pemasukan</span><b>${rp(masuk)}</b></div><div class="stat sm"><span>Total pengeluaran</span><b>${rp(keluar)}</b></div><div class="stat sm"><span>Keuntungan dari vendor</span><b>${rp(laba)}</b></div></div>
+  const sb=S.sabun,low=sb.stok<=sb.min,sc=S.skenario;
+  return `<div class="stats"><div class="stat sm"><span>Total pemasukan</span><b>${rp(masuk)}</b></div><div class="stat sm"><span>Total pengeluaran</span><b>${rp(keluar)}</b></div><div class="stat sm"><span>Keuntungan dari vendor</span><b>${rp(bersih)}</b></div></div>
   <div class="grid2"><div style="display:grid;gap:16px;align-content:start;min-width:0">
-   <div class="box"><div class="head"><h3>Arus kas per bulan (juta rupiah)</h3></div>${cashChart(mo,mi,mu)}<div class="legend"><span><i style="background:var(--ok)"></i>Pemasukan</span><span><i style="background:#E0A800"></i>Pengeluaran</span></div></div>
+   <div class="box"><div class="head"><h3>Proyeksi kas per bulan</h3></div>${cashChart(sc.map(x=>x.n),sc.map(x=>x.masuk),sc.map(x=>x.opex))}<div class="legend"><span><i style="background:var(--ok)"></i>Kas masuk tunai (30%)</span><span><i style="background:#E0A800"></i>Biaya operasional</span></div><small style="color:var(--muted);display:block;margin-top:8px">Tiga skenario partisipasi menurut proposal. Catatan bulan ini mengikuti skenario moderat.</small></div>
    <div class="box"><div class="head"><h3>Catatan kas</h3><div class="tools"><select id="f" aria-label="Filter jenis kas">${['Semua','Pemasukan','Pengeluaran'].map(o=>`<option ${o===ui.filter?'selected':''}>${o}</option>`).join('')}</select></div></div>
-    ${tableOrEmpty(rows.map(k=>`<tr><td>${k.tgl}</td><td><b>${k.kategori}</b><br><small style="color:var(--muted)">${esc(k.ket)}${k.vendor?' · '+esc(k.vendor)+' · '+k.liter+' L':''}</small></td><td class="r ${k.jenis==='Masuk'?'pos':'neg'}">${k.jenis==='Masuk'?'+':'-'}${rp(k.jumlah)}</td></tr>`),'<th>Tanggal</th><th>Keterangan</th><th class="r">Jumlah</th>','Belum ada catatan.')}
+    ${tableOrEmpty(rows.map(k=>`<tr><td>${k.tgl}</td><td><b>${k.kategori}</b><br><small style="color:var(--muted)">${esc(k.ket)}${k.vendor?' · '+esc(k.vendor):''}</small></td><td class="r ${k.jenis==='Masuk'?'pos':'neg'}">${k.jenis==='Masuk'?'+':'-'}${rp(k.jumlah)}</td></tr>`),'<th>Tanggal</th><th>Keterangan</th><th class="r">Jumlah</th>','Belum ada catatan.')}
     <small style="color:var(--muted)">Menampilkan ${rows.length} catatan terbaru.</small></div></div>
    <div style="display:grid;gap:16px;align-content:start;min-width:0">
    <div class="box"><div class="head"><h3>Stok reward: sabun</h3><span class="pill ${low?'warn':'ok'}">${low?'Hampir habis':'Aman'}</span></div>
-    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span class="big">${sb.stok}</span><span style="color:var(--muted)">batang tersisa</span></div>
-    <div class="meter ${low?'warn':''}" role="img" aria-label="Stok sabun ${sb.stok} dari target ${sb.target}"><i style="width:${Math.min(100,sb.stok/sb.target*100)}%"></i></div>
-    <div class="kv" style="margin-top:8px"><span>Batas minimum</span><b>${sb.min} batang</b></div><div class="kv"><span>Target stok</span><b>${sb.target} batang</b></div><div class="kv"><span>Sudah diproduksi</span><b>${prodQty} batang</b></div></div>
-   <div class="box"><h3>Keuntungan dari vendor</h3>${tableOrEmpty(vr.map(r=>`<tr><td>${esc(r.n)}</td><td class="r">${fmt(r.liter)} L</td><td class="r">${rp(r.rp)}</td><td class="r pos">${rp(r.laba)}</td></tr>`),'<th>Vendor</th><th class="r">Liter</th><th class="r">Penjualan</th><th class="r">Untung</th>','Belum ada penjualan.')}
-    <small style="color:var(--muted)">Untung = penjualan dikurangi ${rp(S.biayaLiter)} per liter (biaya poin dan pengumpulan, angka asumsi).</small></div>
-   <div class="box"><h3>Pengeluaran produksi sabun</h3><div class="kv"><span>Total biaya</span><b>${rp(prodRp)}</b></div><div class="kv"><span>Jumlah batch</span><b>${prod.length}</b></div><div class="kv"><span>Rata-rata per batang</span><b>${prodQty?rp(Math.round(prodRp/prodQty)):'-'}</b></div></div></div></div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span class="big">${sb.stok}</span><span style="color:var(--muted)">buah tersisa</span></div>
+    <div class="meter ${low?'warn':''}" role="img" aria-label="Stok sabun ${sb.stok} dari ${sb.target}"><i style="width:${Math.min(100,sb.stok/sb.target*100)}%"></i></div>
+    <div class="kv" style="margin-top:8px"><span>Diterima dari vendor (70%)</span><b>${sb.diterima} buah</b></div><div class="kv"><span>Dibagikan sebagai reward</span><b>${sb.reward} buah</b></div><div class="kv"><span>Batas minimum (kebutuhan reward per bulan)</span><b>${sb.min} buah</b></div></div>
+   <div class="box"><h3>Keuntungan dari vendor</h3>
+    <div class="kv"><span>Volume dijual</span><b>${fmt(vL)} L</b></div><div class="kv"><span>Harga jual</span><b>${rp(S.hargaJual)} per liter</b></div><div class="kv"><span>Nilai penjualan</span><b>${rp(vNilai)}</b></div><div class="kv"><span>Bagian tunai (30%)</span><b>${rp(vTunai)}</b></div><div class="kv"><span>Bagian sabun (70%, non-tunai)</span><b>${vSabun} buah</b></div><div class="kv"><span>Biaya operasional</span><b>-${rp(keluar)}</b></div><div class="kv"><span>Keuntungan bersih</span><b class="pos">${rp(bersih)}</b></div>
+    <small style="color:var(--muted);display:block;margin-top:6px">Sabun dinilai Rp4.000 per buah dan tidak masuk kas.</small></div>
+   <div class="box"><h3>Modal mesin</h3><div class="kv"><span>Modal mesin (CAPEX)</span><b>${rp(S.capex)}</b></div><div class="kv"><span>Arus kas bersih per bulan</span><b>${rp(bersih)}</b></div><div class="kv"><span>Perkiraan balik modal</span><b>${bersih>0?fmt(+(S.capex/bersih).toFixed(1))+' bulan':'-'}</b></div><div class="kv"><span>Titik impas biaya operasional</span><b>${fmt(+(30000/(S.hargaJual*.3)).toFixed(1))} L per bulan</b></div></div></div></div>
   <div class="cf">
-   <form class="box" id="fprod"><h3>Catat produksi sabun</h3><div style="display:grid;gap:10px"><label for="pj">Jumlah (batang)<input id="pj" type="number" min="1" value="50"></label><label for="pb">Biaya per batang (Rp)<input id="pb" type="number" min="0" value="${sb.perSabun}"></label><button class="btn lime" type="submit">Tambah stok sabun</button></div></form>
-   <form class="box" id="fven"><h3>Catat penjualan ke vendor</h3><div style="display:grid;gap:10px"><label for="vv">Vendor<select id="vv">${S.vendor.map(v=>`<option>${v}</option>`).join('')}</select></label><label for="vl">Liter<input id="vl" type="number" min="1" value="100"></label><label for="vh">Harga per liter (Rp)<input id="vh" type="number" min="0" value="6000"></label><button class="btn lime" type="submit">Simpan penjualan</button></div></form>
-   <form class="box" id="fout"><h3>Catat pengeluaran</h3><div style="display:grid;gap:10px"><label for="ok">Jenis<select id="ok"><option>Operasional mesin</option><option>Transport</option><option>Lainnya</option></select></label><label for="oe">Keterangan<input id="oe" required></label><label for="oj">Jumlah (Rp)<input id="oj" type="number" min="1" required></label><button class="btn lime" type="submit">Simpan pengeluaran</button></div></form></div>
-  <p class="note">Semua angka di halaman ini contoh, belum data asli. Biaya Rp2.500 per liter untuk menghitung untung vendor juga asumsi, ganti dengan angka sebenarnya.</p>`},
+   <form class="box" id="fven"><h3>Catat penjualan ke vendor</h3><div style="display:grid;gap:10px"><label for="vv">Vendor<select id="vv">${S.vendor.map(v=>`<option>${v}</option>`).join('')}</select></label><label for="vl">Liter<input id="vl" type="number" min="0.1" step="0.1" value="20"></label><label for="vh">Harga per liter (Rp)<input id="vh" type="number" min="0" value="${S.hargaJual}"></label><button class="btn lime" type="submit">Simpan penjualan</button></div></form>
+   <form class="box" id="fout"><h3>Catat pengeluaran</h3><div style="display:grid;gap:10px"><label for="ok">Jenis<select id="ok"><option>Operasional mesin</option><option>Transport</option><option>Lainnya</option></select></label><label for="oe">Keterangan<input id="oe" required></label><label for="oj">Jumlah (Rp)<input id="oj" type="number" min="1" required></label><button class="btn lime" type="submit">Simpan pengeluaran</button></div></form>
+   <form class="box" id="fsab"><h3>Catat sabun dibagikan</h3><div style="display:grid;gap:10px"><label for="sj">Jumlah (buah)<input id="sj" type="number" min="1" value="1"></label><p style="color:var(--muted);margin:0;font-size:13px">Dipakai saat sabun diberikan langsung kepada kantin dan warga kampus.</p><button class="btn lime" type="submit">Kurangi stok sabun</button></div></form></div>
+  <p class="note">Angka mengikuti proposal dan slide 11 sampai 14 (skenario moderat 3%): jual Rp6.500 per liter, bagian tunai 30%, sabun 70% dinilai Rp4.000 per buah dan tidak masuk kas, biaya operasional Rp30.000 per bulan, modal mesin Rp5.000.000. Semuanya masih asumsi, bukan transaksi sungguhan.</p>`},
  dashboard(){
   const mnt=S.tx.filter(t=>t.status==='Menunggu').length, off=S.mesin.filter(m=>m.status!=='Online').length;
   return `<section class="hello"><div><h3>Selamat Datang, Admin!</h3><p>Kelola data, pantau aktivitas, dan dukung pengelolaan minyak jelantah untuk lingkungan yang lebih indah.</p></div>${LOGO(34)}</section>
-  <div class="stats"><div class="stat"><span>Total User</span><b>${S.users.length+243}</b></div><div class="stat"><span>Total Vendor</span><b>${S.users.filter(u=>u.peran==='Vendor').length+7}</b></div><div class="stat"><span>Total Minyak</span><b>${fmt(totalLiter())} L</b></div><div class="stat"><span>Menunggu verifikasi</span><b>${mnt}</b></div></div>
+  <div class="stats"><div class="stat"><span>Total User</span><b>${S.users.length}</b></div><div class="stat"><span>Total Vendor</span><b>${S.users.filter(u=>u.peran==='Vendor').length}</b></div><div class="stat"><span>Total Minyak</span><b>${fmt(totalLiter())} L</b></div><div class="stat"><span>Menunggu verifikasi</span><b>${mnt}</b></div></div>
   <div class="grid2"><div style="display:grid;gap:16px;min-width:0">
-   <div class="box"><div class="head"><h3>Jumlah minyak jelantah terkumpul</h3><span class="pill ok">Naik 28% dari Okt</span></div>${barChart(S.bulan,S.liter)}</div>
+   <div class="box"><div class="head"><h3>Minyak jelantah terkumpul per minggu (liter)</h3><span class="pill ok">Minggu 4 naik ${Math.round((S.literMg[3]/S.literMg[2]-1)*100)}% dari minggu 3</span></div>${barChart(S.minggu,S.literMg)}</div>
    <div class="box"><div class="head"><h3>Setoran terbaru</h3><a href="#transaksi" class="btn ghost sm">Lihat semua</a></div>
-    ${tableOrEmpty(S.tx.slice(0,5).map(t=>`<tr><td>${t.tgl}</td><td>${esc(t.sumber)}</td><td class="r">${t.liter} L</td><td>${statusPill(t.status)}</td></tr>`),'<th>Tanggal</th><th>Sumber</th><th class="r">Jumlah</th><th>Status</th>','Belum ada setoran.')}</div></div>
+    ${tableOrEmpty(S.tx.slice(0,5).map(t=>`<tr><td>${t.tgl}</td><td>${esc(t.sumber)}</td><td class="r">${fmt(t.liter)} L</td><td>${statusPill(t.status)}</td></tr>`),'<th>Tanggal</th><th>Sumber</th><th class="r">Jumlah</th><th>Status</th>','Belum ada setoran.')}</div></div>
    <div style="display:grid;gap:16px;align-content:start;min-width:0">
    <div class="box"><h3>Sumber setoran minyak</h3>${donut(S.sumber)}</div>
    ${mapBox()}
@@ -414,14 +423,14 @@ const VIEWS={
     <li><span class="ic">${ic('doc')}</span><div>Laporan bulanan siap diunduh<small>Periode Nov 2026</small></div></li></ul></div></div></div>`},
  pengguna(){
   const q=ui.q.toLowerCase(),rows=S.users.filter(u=>(ui.filter==='Semua'||u.peran===ui.filter)&&(u.nama+u.email).toLowerCase().includes(q));
-  return `<div class="box"><div class="head"><h3>Daftar pengguna (${rows.length})</h3><div class="tools"><input id="q" type="search" placeholder="Cari nama atau email" value="${esc(ui.q)}" aria-label="Cari pengguna"><select id="f" aria-label="Filter peran">${['Semua','Mahasiswa','Dosen','Vendor','Petugas'].map(o=>`<option ${o===ui.filter?'selected':''}>${o}</option>`).join('')}</select></div></div>
+  return `<div class="box"><div class="head"><h3>Daftar pengguna (${rows.length})</h3><div class="tools"><input id="q" type="search" placeholder="Cari nama atau email" value="${esc(ui.q)}" aria-label="Cari pengguna"><select id="f" aria-label="Filter peran">${['Semua','Mahasiswa','Dosen','Kantin','Vendor','Petugas'].map(o=>`<option ${o===ui.filter?'selected':''}>${o}</option>`).join('')}</select></div></div>
   ${tableOrEmpty(rows.map(u=>`<tr><td><b>${esc(u.nama)}</b><br><small style="color:var(--muted)">${esc(u.email)}</small></td><td>${u.peran}</td><td class="r">${fmt(u.poin)}</td><td>${statusPill(u.aktif?'Online':'Offline').replace('Online','Aktif').replace('Offline','Nonaktif')}</td><td><button class="btn ghost sm" data-tg="${u.id}">${u.aktif?'Nonaktifkan':'Aktifkan'}</button></td></tr>`),'<th>Pengguna</th><th>Peran</th><th class="r">Poin</th><th>Status</th><th></th>','Tidak ada pengguna yang cocok. Ubah kata kunci atau filter.')}</div>
-  <form class="box" id="addu"><h3>Tambah pengguna</h3><div class="form"><label for="nn">Nama<input id="nn" required></label><label for="ne">Email<input id="ne" type="email" required></label><label for="np">Peran<select id="np"><option>Mahasiswa</option><option>Dosen</option><option>Vendor</option><option>Petugas</option></select></label><button class="btn" type="submit">Tambah</button></div></form>`},
+  <form class="box" id="addu"><h3>Tambah pengguna</h3><div class="form"><label for="nn">Nama<input id="nn" required></label><label for="ne">Email<input id="ne" type="email" required></label><label for="np">Peran<select id="np"><option>Mahasiswa</option><option>Dosen</option><option>Kantin</option><option>Vendor</option><option>Petugas</option></select></label><button class="btn" type="submit">Tambah</button></div></form>`},
  transaksi(){
   const q=ui.q.toLowerCase(),rows=S.tx.filter(t=>(ui.filter==='Semua'||t.status===ui.filter)&&(t.sumber+t.id).toLowerCase().includes(q)),adm=S.user.role==='Admin';
   return `<div class="box"><div class="head"><h3>Riwayat setoran minyak</h3><div class="tools"><input id="q" type="search" placeholder="Cari sumber atau ID" value="${esc(ui.q)}" aria-label="Cari transaksi"><select id="f" aria-label="Filter status">${['Semua','Menunggu','Terverifikasi','Ditolak'].map(o=>`<option ${o===ui.filter?'selected':''}>${o}</option>`).join('')}</select></div></div>
-  ${tableOrEmpty(rows.map(t=>`<tr><td>${t.id}</td><td>${t.tgl}</td><td>${esc(t.sumber)}</td><td class="r">${t.liter} L</td><td class="r">+${fmt(t.liter*S.poinPerLiter)}</td><td>${statusPill(t.status)}</td><td>${t.status==='Menunggu'?`<div class="acts"><button class="btn sm" data-ok="${t.id}">Verifikasi</button><button class="btn bad sm" data-no="${t.id}">Tolak</button></div>`:''}</td></tr>`),'<th>ID</th><th>Tanggal</th><th>Sumber</th><th class="r">Jumlah</th><th class="r">Poin</th><th>Status</th><th></th>','Tidak ada transaksi yang cocok.')}</div>
-  <form class="box" id="addt"><h3>Catat setoran baru</h3><div class="form"><label for="ts">Sumber<select id="ts">${S.users.filter(u=>u.peran!=='Petugas').map(u=>`<option>${esc(u.nama)}</option>`).join('')}</select></label><label for="tl">Jumlah (liter)<input id="tl" type="number" min="0.5" step="0.5" value="5" required></label><button class="btn lime" type="submit">Simpan setoran</button></div></form>`},
+  ${tableOrEmpty(rows.map(t=>`<tr><td>${t.id}</td><td>${t.tgl}</td><td>${esc(t.sumber)}</td><td class="r">${fmt(t.liter)} L</td><td class="r">+${fmt(poinTx(t))}</td><td>${statusPill(t.status)}</td><td>${t.status==='Menunggu'?`<div class="acts"><button class="btn sm" data-ok="${t.id}">Verifikasi</button><button class="btn bad sm" data-no="${t.id}">Tolak</button></div>`:''}</td></tr>`),'<th>ID</th><th>Tanggal</th><th>Sumber</th><th class="r">Jumlah</th><th class="r">Poin</th><th>Status</th><th></th>','Tidak ada transaksi yang cocok.')}</div>
+  <form class="box" id="addt"><h3>Catat setoran baru</h3><div class="form"><label for="ts">Sumber<select id="ts">${S.users.filter(u=>!['Petugas','Vendor'].includes(u.peran)).map(u=>`<option>${esc(u.nama)}</option>`).join('')}</select></label><label for="tl">Jumlah (liter)<input id="tl" type="number" min="0.5" step="0.5" value="5" required></label><button class="btn lime" type="submit">Simpan setoran</button></div></form>`},
  mesin(){
   const lvl=m=>m.isi>=90?'bad':m.isi>=70?'warn':'';
   return `<div class="cards">${S.mesin.map(m=>`<article class="mach"><header><div><h3>${m.id}</h3><small>${m.lokasi}</small></div>${statusPill(m.status)}</header>
@@ -431,8 +440,8 @@ const VIEWS={
   <p class="note">Data mesin di halaman ini contoh. Koneksi ke perangkat IoT sungguhan belum dibuat.</p>`},
  poin(){return `<div class="grid2"><div style="display:grid;gap:16px;min-width:0">
   <div class="box"><div class="head"><h3>Permintaan penukaran</h3></div>${tableOrEmpty(S.tukar.map(t=>`<tr><td>${esc(t.siapa)}</td><td>${esc(t.hadiah)}</td><td class="r">${fmt(t.poin)}</td><td>${statusPill(t.status)}</td><td>${t.status==='Menunggu'?`<div class="acts"><button class="btn sm" data-tok="${t.id}">Setujui</button><button class="btn bad sm" data-tno="${t.id}">Tolak</button></div>`:''}</td></tr>`),'<th>Pengguna</th><th>Hadiah</th><th class="r">Poin</th><th>Status</th><th></th>','Belum ada permintaan.')}</div>
-  <div class="box"><h3>Katalog reward</h3>${tableOrEmpty(S.reward.map(r=>`<tr><td>${esc(r.nama)}</td><td class="r">${fmt(r.poin)} poin</td><td class="r">${/sabun/i.test(r.nama)?S.sabun.stok:r.stok}</td></tr>`),'<th>Hadiah</th><th class="r">Harga</th><th class="r">Stok</th>','Katalog kosong.')}</div></div>
-  <div style="display:grid;gap:16px;align-content:start;min-width:0"><form class="box" id="rate"><h3>Aturan poin</h3><label for="ppl">Poin per liter<input id="ppl" type="number" min="1" value="${S.poinPerLiter}"></label><p style="color:var(--muted)">Contoh: 10 liter menghasilkan <b id="ex">${fmt(10*S.poinPerLiter)}</b> poin.</p><button class="btn" type="submit">Simpan aturan</button></form>
+  <div class="box"><h3>Katalog reward</h3>${tableOrEmpty(S.reward.map(r=>`<tr><td>${esc(r.nama)}</td><td class="r">${fmt(r.poin)} poin</td><td class="r">${/sabun/i.test(r.nama)?S.sabun.stok:(r.stok==null?'-':r.stok)}</td></tr>`),'<th>Hadiah</th><th class="r">Harga</th><th class="r">Stok</th>','Katalog kosong.')}</div></div>
+  <div style="display:grid;gap:16px;align-content:start;min-width:0"><form class="box" id="rate"><h3>Aturan poin</h3><div style="display:grid;gap:10px"><label for="pm">Mahasiswa (poin per liter)<input id="pm" type="number" min="1" value="${S.poinMhs}"></label><label for="pk">Kantin dan warga kampus (poin per liter, ditambah 1 sabun)<input id="pk" type="number" min="1" value="${S.poinKantin}"></label><p style="color:var(--muted);margin:0">Contoh: mahasiswa yang menyetor 10 liter mendapat <b id="ex">${fmt(10*S.poinMhs)}</b> poin. Kelipatan 100 poin dapat ditukar.</p></div><button class="btn" type="submit">Simpan aturan</button></form>
   <form class="box" id="addr"><h3>Tambah reward</h3><div style="display:grid;gap:10px"><label for="rn">Nama hadiah<input id="rn" required></label><label for="rp">Harga (poin)<input id="rp" type="number" min="1" required></label><button class="btn lime" type="submit">Tambah reward</button></div></form></div></div>`},
  dokumen(){
   const adm=S.user.role==='Admin',tot=S.docs.length;
@@ -440,11 +449,12 @@ const VIEWS={
   ${adm?`<div class="box"><h3>Upload dokumen</h3><label class="drop-zone" id="dz" for="file">Tarik file ke sini atau <b style="color:var(--brand)">pilih file</b><br><small>PDF, DOCX, atau PPTX</small><input id="file" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx"></label></div>`:''}
   <p class="note">Download berjalan di aplikasi sungguhan. Di prototype ini tombol hanya menampilkan konfirmasi. Total ${tot} dokumen tersimpan.</p>`},
  laporan(){
-  const n=+ui.periode,lb=S.bulan.slice(-n),vs=S.liter.slice(-n),tot=sum(vs);
-  return `<div class="box"><div class="head"><h3>Minyak terkumpul per bulan</h3><div class="tools"><select id="per" aria-label="Periode">${[3,6].map(x=>`<option value="${x}" ${x===n?'selected':''}>${x} bulan terakhir</option>`).join('')}</select><button class="btn sm" id="exp">Export laporan</button></div></div>${barChart(lb,vs,220)}</div>
-  <div class="stats"><div class="stat"><span>Total periode</span><b>${fmt(tot)} L</b></div><div class="stat"><span>Rata-rata/bulan</span><b>${fmt(Math.round(tot/n))} L</b></div><div class="stat"><span>Estimasi CO₂ dicegah</span><b>${fmt(Math.round(tot*2.9))} kg</b></div><div class="stat"><span>Poin dibagikan</span><b>${fmt(tot*S.poinPerLiter)}</b></div></div>
-  <div class="grid2"><div class="box"><h3>Rincian bulanan</h3>${tableOrEmpty(lb.map((b,i)=>`<tr><td>${b} 2026</td><td class="r">${vs[i]} L</td><td class="r">${i?((vs[i]-vs[i-1])/vs[i-1]*100).toFixed(0)+'%':'-'}</td></tr>`),'<th>Bulan</th><th class="r">Liter</th><th class="r">Perubahan</th>','')}</div><div class="box"><h3>Sumber setoran</h3>${donut(S.sumber)}</div></div>
-  <p class="note">Angka CO₂ memakai asumsi kasar 2,9 kg per liter dan perlu dicek ulang sebelum dipakai di laporan resmi.</p>`},
+  const n=+ui.periode,lb=S.minggu.slice(-n),vs=S.literMg.slice(-n),tot=+sum(vs).toFixed(1);
+  const poin=Math.round(sum(S.sumber.map(x=>tot*x.v/100*(x.n==='Mahasiswa'?S.poinMhs:S.poinKantin))));
+  return `<div class="box"><div class="head"><h3>Minyak terkumpul per minggu (liter)</h3><div class="tools"><select id="per" aria-label="Periode">${[2,4].map(x=>`<option value="${x}" ${x===n?'selected':''}>${x} minggu terakhir</option>`).join('')}</select><button class="btn sm" id="exp">Export laporan</button></div></div>${barChart(lb,vs,220)}</div>
+  <div class="stats"><div class="stat"><span>Total periode</span><b>${fmt(tot)} L</b></div><div class="stat"><span>Rata-rata/minggu</span><b>${fmt(+(tot/n).toFixed(1))} L</b></div><div class="stat"><span>Emisi dihindari</span><b>${fmt(Math.round(tot*0.9*9.65))} kg</b></div><div class="stat"><span>Poin dibagikan</span><b>${fmt(poin)}</b></div></div>
+  <div class="grid2"><div class="box"><h3>Rincian mingguan</h3>${tableOrEmpty(lb.map((b,i)=>`<tr><td>${b}, Nov 2026</td><td class="r">${fmt(vs[i])} L</td><td class="r">${i?((vs[i]-vs[i-1])/vs[i-1]*100).toFixed(0)+'%':'-'}</td></tr>`),'<th>Minggu</th><th class="r">Liter</th><th class="r">Perubahan</th>','')}</div><div class="box"><h3>Sumber setoran</h3>${donut(S.sumber)}</div></div>
+  <p class="note">Emisi dihindari dihitung seperti di proposal: 1 liter jelantah setara 0,9 kg, dan tiap kg biodiesel dari jelantah menghindari 9,65 kg CO₂eq. Angkanya indikatif.</p>`},
  petugas(){
   const full=S.mesin.filter(m=>m.isi>=70),off=S.mesin.filter(m=>m.status==='Offline'),open=S.tiket.filter(t=>t.status!=='Selesai'),baru=S.tiket.filter(t=>t.status==='Baru').length;
   const tp={Baru:'bad',Diproses:'warn',Selesai:'ok'};
@@ -468,16 +478,17 @@ const txBind=()=>{searchBind();
   $$('[data-ok]').forEach(b=>b.onclick=()=>{S.tx.find(t=>t.id===b.dataset.ok).status='Terverifikasi';toast('Setoran diverifikasi');render()});
   $$('[data-no]').forEach(b=>b.onclick=()=>{S.tx.find(t=>t.id===b.dataset.no).status='Ditolak';toast('Setoran ditolak');render()});
   const f=$('#addt'); if(f) f.onsubmit=e=>{e.preventDefault();const l=+$('#tl').value;if(!(l>0))return toast('Isi jumlah liter lebih dari 0');
-    const id='TRX-0'+(129+S.tx.length-7);S.tx.unshift({id,tgl:'1 Des 2026',sumber:$('#ts').value,liter:l,status:'Menunggu'});toast('Setoran '+id+' disimpan');render()}};
+    const id='TRX-0'+(100+S.tx.length+1);S.tx.unshift({id,tgl:'1 Des 2026',sumber:$('#ts').value,liter:l,status:'Menunggu'});toast('Setoran '+id+' disimpan');render()}};
 const BIND={
  cashflow(){searchBind();
-  const add=e=>{S.kas.push({id:Date.now(),tgl:'5 Des 2026',b:'Des',...e});render()};
-  $('#fprod').onsubmit=e=>{e.preventDefault();const n=+$('#pj').value,c=+$('#pb').value;if(!(n>0)||!(c>=0))return toast('Isi jumlah dan biaya dengan benar');
-    S.sabun.stok+=n;S.sabun.perSabun=c;toast(n+' sabun masuk stok');add({jenis:'Keluar',kategori:'Produksi sabun',ket:'Batch '+n+' sabun',jumlah:n*c,sabun:n})};
+  const add=e=>{S.kas.push({id:Date.now(),tgl:'10 Des 2026',b:'Des',...e});render()};
   $('#fven').onsubmit=e=>{e.preventDefault();const l=+$('#vl').value,h=+$('#vh').value;if(!(l>0)||!(h>0))return toast('Isi liter dan harga dengan benar');
-    toast('Penjualan dicatat');add({jenis:'Masuk',kategori:'Penjualan ke vendor',ket:'Pengambilan minyak',jumlah:l*h,vendor:$('#vv').value,liter:l})};
+    const nilai=Math.round(l*h),tunai=Math.round(nilai*.3),sabun=Math.round(nilai*.7/4000);S.sabun.stok+=sabun;S.sabun.diterima+=sabun;
+    toast('Penjualan dicatat, '+sabun+' sabun masuk stok');add({jenis:'Masuk',kategori:'Penjualan ke vendor',ket:'Bagian tunai 30% dari penjualan '+fmt(l)+' L',jumlah:tunai,vendor:$('#vv').value,liter:l,nilai,sabun})};
   $('#fout').onsubmit=e=>{e.preventDefault();const j=+$('#oj').value,k=$('#oe').value.trim();if(!(j>0)||!k)return toast('Isi keterangan dan jumlah');
-    toast('Pengeluaran dicatat');add({jenis:'Keluar',kategori:$('#ok').value,ket:k,jumlah:j})}},
+    toast('Pengeluaran dicatat');add({jenis:'Keluar',kategori:$('#ok').value,ket:k,jumlah:j})};
+  $('#fsab').onsubmit=e=>{e.preventDefault();const n=+$('#sj').value;if(!(n>0))return toast('Isi jumlah sabun');if(n>S.sabun.stok)return toast('Stok sabun tidak cukup');
+    S.sabun.stok-=n;S.sabun.reward+=n;toast(n+' sabun dibagikan');render()}},
  petugas(){
   $$('[data-sch]').forEach(b=>b.onclick=()=>{S.ambil[b.dataset.sch]=$('#vend').value;toast('Pengambilan '+b.dataset.sch+' dijadwalkan');render()});
   $$('[data-pick]').forEach(b=>b.onclick=()=>{const m=S.mesin.find(x=>x.id===b.dataset.pick);m.isi=5;if(m.status==='Penuh')m.status='Online';delete S.ambil[m.id];toast('Tangki '+m.id+' dikosongkan');render()});
@@ -494,8 +505,8 @@ const BIND={
  poin(){
   $$('[data-tok]').forEach(b=>b.onclick=()=>{const t=S.tukar.find(x=>x.id==b.dataset.tok);if(/sabun/i.test(t.hadiah)){if(S.sabun.stok<1)return toast('Stok sabun habis, produksi dulu');S.sabun.stok--}t.status='Disetujui';toast('Penukaran disetujui');render()});
   $$('[data-tno]').forEach(b=>b.onclick=()=>{S.tukar.find(t=>t.id==b.dataset.tno).status='Ditolak';toast('Penukaran ditolak');render()});
-  $('#ppl').oninput=e=>{$('#ex').textContent=fmt(10*(+e.target.value||0))};
-  $('#rate').onsubmit=e=>{e.preventDefault();const v=+$('#ppl').value;if(v<1)return toast('Poin per liter minimal 1');S.poinPerLiter=v;toast('Aturan poin disimpan')};
+  $('#pm').oninput=e=>{$('#ex').textContent=fmt(10*(+e.target.value||0))};
+  $('#rate').onsubmit=e=>{e.preventDefault();const a=+$('#pm').value,b=+$('#pk').value;if(a<1||b<1)return toast('Poin per liter minimal 1');S.poinMhs=a;S.poinKantin=b;toast('Aturan poin disimpan')};
   $('#addr').onsubmit=e=>{e.preventDefault();S.reward.push({id:Date.now(),nama:$('#rn').value.trim(),poin:+$('#rp').value,stok:10});toast('Reward ditambahkan');render()}},
  dokumen(){
   $$('[data-pv]').forEach(b=>b.onclick=()=>{ui.modal={type:'doc',id:+b.dataset.pv};render()});
